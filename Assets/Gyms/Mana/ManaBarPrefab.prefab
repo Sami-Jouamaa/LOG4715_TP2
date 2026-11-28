@@ -50,11 +50,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 0}
-  chunkPrefab: {fileID: 1207476527583783704, guid: 6f0069f7bc1f7264dad87650d8014f1a,
-    type: 3}
   chunkContainer: {fileID: 5474579981085366592}
-  fullColour: {r: 0, g: 1, b: 1, a: 1}
-  emptyColour: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  maxSlots: 6
+  crystalSize: {x: 42, y: 59}
+  spacing: 14
+  rimThickness: 3.5
+  linkThickness: 3
+  rimLocked: {r: 0.21176471, g: 0.23137255, b: 0.2784314, a: 1}
+  coreLocked: {r: 0.078431375, g: 0.08627451, b: 0.10980392, a: 1}
+  rimEmpty: {r: 0.24705882, g: 0.47058824, b: 0.6509804, a: 1}
+  rimFull: {r: 0.62352943, g: 0.8627451, b: 1, a: 1}
+  coreEmpty: {r: 0.05490196, g: 0.09411765, b: 0.14117648, a: 1}
+  fillCharging: {r: 0.16470589, g: 0.43529412, b: 0.6392157, a: 1}
+  fillFull: {r: 0.30980393, g: 0.72156864, b: 1, a: 1}
+  surfaceColor: {r: 0.8392157, g: 0.9490196, b: 1, a: 1}
+  flashColor: {r: 0.9019608, g: 0.9647059, b: 1, a: 1}
+  glowColor: {r: 0.43529412, g: 0.8156863, b: 1, a: 1}
+  failColor: {r: 1, g: 0.43137255, b: 0.43137255, a: 1}
+  linkUnlocked: {r: 0.16862746, g: 0.2901961, b: 0.4, a: 1}
+  linkLocked: {r: 0.13333334, g: 0.14509805, b: 0.1764706, a: 1}
+  spendFlashDuration: 0.5
+  popDuration: 0.35
+  unlockDuration: 0.7
+  failDuration: 0.38
+  shakeAmplitude: 5
 --- !u!114 &1790965206689765343
 MonoBehaviour:
   m_ObjectHideFlags: 0

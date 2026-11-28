@@ -51,9 +51,17 @@ public class PlayerControler : MonoBehaviour
     int HP = 1;
     [SerializeField] public int Max_Mana = 1;
     [SerializeField] public int Current_Mana = 1;
-    // À chaque 1.5 seconde, 1 mana est récupéré, seulement au sol
+    // À chaque 1.5 seconde, 1 mana est récupéré, seulement au sol.
+    // En l'air, la recharge est mise en pause (la progression est conservée).
     [SerializeField] public float Mana_Regen_Delay = 1.5f;
-    Coroutine manaRegenCoroutine;
+    float manaRegenTimer;
+
+    // Progression (0 à 1) du prochain point de mana, utilisée par la barre de mana.
+    public float ManaRegenProgress =>
+        (Current_Mana < Max_Mana && Mana_Regen_Delay > 0f) ? Mathf.Clamp01(manaRegenTimer / Mana_Regen_Delay) : 0f;
+
+    // Déclenché quand un sort est refusé (pas assez de mana ou zone anti-magie).
+    public event Action ManaSpendFailed;
 
 
     // Pour des escaliers et petits obstacles
@@ -107,15 +115,24 @@ public class PlayerControler : MonoBehaviour
         // CheckFall();
         CheckHP();
         CheckStep();
+        UpdateManaRegen();
+    }
 
-        if (_Grounded && manaRegenCoroutine == null)
+    void UpdateManaRegen()
+    {
+        if (Current_Mana >= Max_Mana)
         {
-            manaRegenCoroutine = StartCoroutine(RegenMana());
+            manaRegenTimer = 0f;
+            return;
         }
-        else if (!_Grounded && manaRegenCoroutine != null)
+        if (!_Grounded || _IsDead) return;   // pause en l'air, sans perdre la progression
+
+        manaRegenTimer += Time.deltaTime;
+        if (manaRegenTimer >= Mana_Regen_Delay)
         {
-            StopCoroutine(manaRegenCoroutine);
-            manaRegenCoroutine = null;
+            manaRegenTimer -= Mana_Regen_Delay;
+            Current_Mana++;
+            if (Current_Mana >= Max_Mana) manaRegenTimer = 0f;
         }
     }
 
@@ -165,8 +182,14 @@ public class PlayerControler : MonoBehaviour
 
     public bool TrySpendMana(int amount)
     {
-        if (_IsDead || isMagicSuppressed || Current_Mana < amount || amount <= 0)
+        if (amount <= 0 || _IsDead)
             return false;
+
+        if (isMagicSuppressed || Current_Mana < amount)
+        {
+            ManaSpendFailed?.Invoke();
+            return false;
+        }
 
         Current_Mana -= amount;
 
@@ -201,19 +224,6 @@ public class PlayerControler : MonoBehaviour
     public void RefundMana(int mana)
     {
         Current_Mana = Math.Min(Current_Mana + mana, Max_Mana);
-    }
-
-    IEnumerator RegenMana()
-    {
-        while (_Grounded)
-        {
-            yield return new WaitForSeconds(Mana_Regen_Delay);
-            if (_Grounded && Current_Mana < Max_Mana)
-            {
-                Current_Mana++;
-            }
-        }
-        manaRegenCoroutine = null;
     }
 
     public void TakeDamage(int damage)
@@ -285,6 +295,7 @@ public class PlayerControler : MonoBehaviour
     {
         DestroyAllProjectiles();
         Current_Mana = Max_Mana;
+        manaRegenTimer = 0f;
         HP = 1;
         // On retourne le joueur au début du niveau ou au dernier checkpoint
         _Rb.linearVelocity = Vector3.zero;
