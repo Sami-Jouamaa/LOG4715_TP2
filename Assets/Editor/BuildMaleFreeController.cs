@@ -51,8 +51,18 @@ public static class BuildMaleFreeController
             return;
         }
 
-        AssetDatabase.DeleteAsset(OutputPath);
-        var ctrl = AnimatorController.CreateAnimatorControllerAtPath(OutputPath);
+        // On réutilise le fichier existant (même GUID) pour ne pas casser la référence de l'Animator du joueur.
+        var ctrl = AssetDatabase.LoadAssetAtPath<AnimatorController>(OutputPath);
+        if (ctrl == null)
+        {
+            ctrl = AnimatorController.CreateAnimatorControllerAtPath(OutputPath);
+        }
+        else
+        {
+            foreach (var p in ctrl.parameters) ctrl.RemoveParameter(p);
+            for (int i = ctrl.layers.Length - 1; i >= 0; i--) ctrl.RemoveLayer(i);
+            ctrl.AddLayer("Base Layer");
+        }
 
         // Les noms "MoveSpeed", "Grounded" et "Jump" sont ceux utilisés par PlayerControler.cs
         ctrl.AddParameter("MoveSpeed", AnimatorControllerParameterType.Float);
@@ -120,6 +130,9 @@ public static class BuildMaleFreeController
 
         t = Go(victoryState, loco, false, 0f, 0.1f);
         t.AddCondition(AnimatorConditionMode.IfNot, 0, "Victory");
+
+        // Couches de sorts et d'états (voir SpellAnimationBuilder)
+        SpellAnimationBuilder.Build(ctrl);
 
         EditorUtility.SetDirty(ctrl);
         AssetDatabase.SaveAssets();

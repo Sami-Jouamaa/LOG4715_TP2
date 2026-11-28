@@ -104,7 +104,7 @@ public class TelekinesisSpell : MonoBehaviour, ISpell
 
         if (controlledBody != null && Time.time >= nextManaDrainTime)
         {
-            if (!player.TrySpendMana(manaPerDrain))
+            if (!player.TrySpendMana(manaPerDrain, null))   // pas d'animation à chaque drain
             {
                 DropObject();
                 return;

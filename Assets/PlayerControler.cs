@@ -63,6 +63,13 @@ public class PlayerControler : MonoBehaviour
     // Déclenché quand un sort est refusé (pas assez de mana ou zone anti-magie).
     public event Action ManaSpendFailed;
 
+    // Animations de sorts / d'états (ajouté automatiquement s'il manque).
+    SpellAnimator spellAnimator;
+    public SpellAnimator Spells => spellAnimator;
+    [Tooltip("Durée de l'animation de sort générique (sorts sans animation propre).")]
+    [SerializeField] float genericCastDuration = 0.85f;
+    float facingLockTimer;
+
 
     // Pour des escaliers et petits obstacles
     [SerializeField] float StepHeight = 0.75f;
@@ -93,6 +100,8 @@ public class PlayerControler : MonoBehaviour
         _MainCamera = Camera.main;
         Current_Mana = Max_Mana;
         audioManager = FindFirstObjectByType<AudioManager>();
+        spellAnimator = GetComponent<SpellAnimator>();
+        if (spellAnimator == null) spellAnimator = gameObject.AddComponent<SpellAnimator>();
 
     }
 
@@ -180,7 +189,9 @@ public class PlayerControler : MonoBehaviour
         externalHorizontalVelocity += velocityChange.z;
     }
 
-    public bool TrySpendMana(int amount)
+    // castAnimation : état de la couche "Spells" à jouer si le sort part.
+    // Par défaut l'animation générique; null = aucune (le sort joue la sienne lui-même).
+    public bool TrySpendMana(int amount, string castAnimation = SpellAnimator.GenericCast)
     {
         if (amount <= 0 || _IsDead)
             return false;
@@ -194,7 +205,8 @@ public class PlayerControler : MonoBehaviour
         Current_Mana -= amount;
 
         // Animation de lancer de sort
-        _Anim.SetTrigger("Cast");
+        if (castAnimation != null)
+            spellAnimator.PlaySpell(castAnimation, genericCastDuration);
         return true;
     }
     void CheckStep()
@@ -363,8 +375,31 @@ public class PlayerControler : MonoBehaviour
     }
 
     // Gère l'orientation du joueur et les ajustements de la camera
+    // Tourne le joueur vers la direction donnée (axe Z) et garde cette orientation pendant lockDuration
+    // (ex. pendant un sort, même si le joueur se déplace dans l'autre sens).
+    public void FaceTowards(float zDirection, float lockDuration)
+    {
+        if (zDirection < -0.01f && !_Flipped)
+        {
+            _Flipped = true;
+            transform.Rotate(FlipRotation);
+        }
+        else if (zDirection > 0.01f && _Flipped)
+        {
+            _Flipped = false;
+            transform.Rotate(-FlipRotation);
+        }
+        facingLockTimer = Mathf.Max(facingLockTimer, lockDuration);
+    }
+
     void FlipCharacter(float horizontal)
     {
+        if (facingLockTimer > 0f)
+        {
+            facingLockTimer -= Time.deltaTime;
+            return;
+        }
+
         if (horizontal < 0 && !_Flipped)
         {
             _Flipped = true;
