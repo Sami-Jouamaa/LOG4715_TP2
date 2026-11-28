@@ -61,7 +61,7 @@ public class FireballProjectile : MonoBehaviour
         launched = true;
 
         //FindObjectOfType<AudioManager>().Play("Fireball");
-        AudioManager.Instance.Play("Fireball");
+        if (AudioManager.Instance != null) AudioManager.Instance.Play("Fireball");
         Destroy(gameObject, lifetime);
     }
 

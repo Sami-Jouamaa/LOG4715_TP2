@@ -1,13 +1,49 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TelekinesisSpell : MonoBehaviour, ISpell
 {
+    private const string DefaultInteractableTag = "Telekinesable";
+
+    private const RigidbodyConstraints PlaneConstraints =
+        RigidbodyConstraints.FreezeRotationY |
+        RigidbodyConstraints.FreezeRotationZ |
+        RigidbodyConstraints.FreezePositionX;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void RegisterSceneHook()
+    {
+        SceneManager.sceneLoaded -= ConstrainInteractablesInScene;
+        SceneManager.sceneLoaded += ConstrainInteractablesInScene;
+    }
+
+    private static void ConstrainInteractablesInScene(Scene scene, LoadSceneMode mode)
+    {
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (!t.CompareTag(DefaultInteractableTag))
+                    continue;
+
+                Rigidbody body = t.GetComponentInParent<Rigidbody>(true);
+                if (body != null)
+                    ApplyPlaneConstraints(body);
+            }
+        }
+    }
+
+    private static void ApplyPlaneConstraints(Rigidbody body)
+    {
+        body.constraints |= PlaneConstraints;
+    }
+
     [Header("References")]
     [SerializeField] private PlayerControler player;
     [SerializeField] private Camera aimCamera;
 
     [Header("Spell Settings")]
-    [SerializeField] private string interactableTag = "Telekinesable";
+    [SerializeField] private string interactableTag = DefaultInteractableTag;
     [SerializeField] private KeyCode activationKey = KeyCode.T;
     [SerializeField] private int manaCost = 1;
     [SerializeField] private int manaPerDrain = 1;
@@ -130,9 +166,11 @@ public class TelekinesisSpell : MonoBehaviour, ISpell
         if (body == null)
             body = interactable.gameObject.AddComponent<Rigidbody>();
 
-        AudioManager.Instance.Play("Telekinesis");
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.Play("Telekinesis");
 
         controlledBody = body;
+        ApplyPlaneConstraints(controlledBody);
         controlledBody.useGravity = false;
         controlledBody.isKinematic = true;
         controlledColliders = controlledBody.GetComponentsInChildren<Collider>();

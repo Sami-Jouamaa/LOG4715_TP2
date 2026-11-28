@@ -235,7 +235,7 @@ public class PlayerControler : MonoBehaviour
     {
         // if (HP <= 0) return;
         deathSound = "FallDeath";
-        AudioManager.Instance.Play(deathSound);
+        if (AudioManager.Instance != null) AudioManager.Instance.Play(deathSound);
         HP = 0;
     }
 
@@ -248,7 +248,7 @@ public class PlayerControler : MonoBehaviour
             bool auto = AutoRespawn;
 
             // FallDeath only when the death screen is used, otherwise the default sound.
-            audioManager.Play(auto ? "Death" : deathSound);
+            if (AudioManager.Instance != null) AudioManager.Instance.Play(auto ? "Death" : deathSound);
             deathSound = "Death";
 
             if (auto) Respawn();           // instant, no screen
@@ -317,7 +317,7 @@ public class PlayerControler : MonoBehaviour
                 _Grounded = false;
                 _Anim.SetBool("Grounded", false);
                 _Anim.SetBool("Jump", true);
-                AudioManager.Instance.Play("Jump");
+                if (AudioManager.Instance != null) AudioManager.Instance.Play("Jump");
             }
         }
     }
@@ -326,7 +326,7 @@ public class PlayerControler : MonoBehaviour
     {
         antiMagicZoneCount++;
         if (antiMagicZoneCount == 1)          // only on the first zone entered
-            AudioManager.Instance.Play("goofy");
+            if (AudioManager.Instance != null) AudioManager.Instance.Play("goofy");
     }
 
     public void ExitAntiMagicZone()
@@ -335,7 +335,7 @@ public class PlayerControler : MonoBehaviour
         if (antiMagicZoneCount <= 0)          // only when no zone is left
         {
             antiMagicZoneCount = 0;
-            AudioManager.Instance.Stop("goofy");
+            if (AudioManager.Instance != null) AudioManager.Instance.Stop("goofy");
         }
     }
 
