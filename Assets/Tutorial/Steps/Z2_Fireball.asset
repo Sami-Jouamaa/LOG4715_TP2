@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04dcad3722c04f147babee52a84f428e, type: 3}
   m_Name: Z2_Fireball
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
-  message: 'Fireball: shoot downward in mid-air for a double jump (1 mana)'
+  message: '"Need to jump higher! Try Fireball: shoot downward in mid-air for a double
+    jump"'
   hint: Jump, aim down, then cast Fireball at the top of your jump.
   confirmMessage: OK!
   completeOn: 3

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04dcad3722c04f147babee52a84f428e, type: 3}
   m_Name: Z1_Cloudburst
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
-  message: 'Cloudburst: dash in mid-air (1 mana)'
+  message: '"Gap is too big to jump... Try Cloudburst: dash in mid-air"'
   hint: Jump, then cast Cloudburst before you fall.
   confirmMessage: OK!
   completeOn: 2

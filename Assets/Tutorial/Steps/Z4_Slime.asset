@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04dcad3722c04f147babee52a84f428e, type: 3}
   m_Name: Z4_Slime
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
-  message: Conjure Slime on the wall (3 mana). Cling to it to regain mana.
+  message: '"Conjure Slime on the wall. Cling to it to regain mana."'
   hint: Stand next to the wall and cast Conjure Slime toward it.
   confirmMessage: OK!
   completeOn: 4

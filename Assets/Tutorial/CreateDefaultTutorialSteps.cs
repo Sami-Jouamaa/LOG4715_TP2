@@ -12,22 +12,21 @@ public static class CreateDefaultTutorialSteps
         if (!AssetDatabase.IsValidFolder("Assets/Tutorial")) AssetDatabase.CreateFolder("Assets", "Tutorial");
         if (!AssetDatabase.IsValidFolder(Folder)) AssetDatabase.CreateFolder("Assets/Tutorial", "Steps");
 
-        // Edit the texts below (or the generated assets) to match your key bindings and language.
         Make("Z0_Checkpoint", "Campfires save your progress. You respawn at the last one.", "", TutorialAction.None);
         Make("Z0_Trap", "Traps kill in one hit. Watch their rhythm.", "", TutorialAction.None);
-        Make("Z1_Cloudburst", "Cloudburst: dash in mid-air (1 mana)",
+        Make("Z1_Cloudburst", "Gap is too big to jump... Try Cloudburst: dash in mid-air",
             "Jump, then cast Cloudburst before you fall.", TutorialAction.Dash);
-        Make("Z2_Fireball", "Fireball: shoot downward in mid-air for a double jump (1 mana)",
+        Make("Z2_Fireball", "Need to jump higher! Try Fireball: shoot downward in mid-air for a double jump",
             "Jump, aim down, then cast Fireball at the top of your jump.", TutorialAction.Fireball);
         Make("Z3_Combo", "Combine: jump, Fireball, then Cloudburst",
             "Fireball at the top of the jump, then dash toward the ledge.", TutorialAction.ZoneCrossed);
-        Make("Z4_Slime", "Conjure Slime on the wall (3 mana). Cling to it to regain mana.",
+        Make("Z4_Slime", "Conjure Slime on the wall. Cling to it to regain mana.",
             "Stand next to the wall and cast Conjure Slime toward it.", TutorialAction.ConjureSlime);
-        Make("Z5_Telekinesis", "Telekinesis: freeze metal objects for 30 s (5 mana)",
+        Make("Z5_Telekinesis", "The metal block is on the way... Try Telekinesis: move it with your mind",
             "Aim at the metal platform and cast while it is over the ravine.", TutorialAction.Telekinesis);
         Make("Z6_StoneFist", "Stone sentinels slam when you enter their zone.",
             "Wait for the slam, then run, or dash through.", TutorialAction.ZoneCrossed);
-        Make("Z7_Absorb", "Absorb Magic blocks a magic orb: +4 mana",
+        Make("Z7_Absorb", "Absorb Magic blocks danger when timed right (+4 mana).",
             "Cast Absorb Magic just before the orb hits you.", TutorialAction.AbsorbMagic);
         Make("Z8_AntiMagic", "Spells are disabled inside. Cast before entering.",
             "Jump from the edge and cast the dash just before entering the zone.", TutorialAction.ZoneCrossed);
@@ -47,4 +46,4 @@ public static class CreateDefaultTutorialSteps
         step.completeOn = action;
         AssetDatabase.CreateAsset(step, path);
     }
-}
+} 

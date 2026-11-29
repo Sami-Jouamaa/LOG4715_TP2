@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04dcad3722c04f147babee52a84f428e, type: 3}
   m_Name: Z5_Telekinesis
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
-  message: 'Telekinesis: freeze metal objects for 30 s (5 mana)'
+  message: '"The metal block is on the way... Try Telekinesis: move it with your
+    mind"'
   hint: Aim at the metal platform and cast while it is over the ravine.
   confirmMessage: OK!
   completeOn: 5

@@ -423,6 +423,7 @@
 "Assets/AudioManager.cs"
 "Assets/AutoRespawnToggle.cs"
 "Assets/CameraController.cs"
+"Assets/DeathCounter.cs"
 "Assets/DeathZone.cs"
 "Assets/GrimoireTrigger.cs"
 "Assets/GrimoireTutorial.cs"
