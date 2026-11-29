@@ -33094,10 +33094,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400663efacd6c043bf5f0107c0ad401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Icon: {fileID: 1056380985}
-  CooldownOverlay: {fileID: 538506987}
-  ManaCost: {fileID: 1447980393}
-  InputKey: {fileID: 1516897591}
 --- !u!114 &289314759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38819,6 +38815,7 @@ MonoBehaviour:
   Max_Mana: 1
   Current_Mana: 1
   Mana_Regen_Delay: 1
+  genericCastDuration: 0.85
   StepHeight: 0.35
   StepCheckDistance: 0.4
   StepSmooth: 5
@@ -39004,8 +39001,10 @@ MonoBehaviour:
   aimCamera: {fileID: 0}
   SpellIcon: {fileID: 21300000, guid: 2d0997ac1b1fd664e98202450e7ea2d7, type: 3}
   manaCost: 2
-  spawnOffset: 0.8
   castKey: 102
+  castDuration: 0.45
+  releaseDelay: 0.08
+  handsOffset: 0.1
   recoilForce: 7
   maxVerticalSpeed: 8
 --- !u!114 &348512887
@@ -49956,10 +49955,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400663efacd6c043bf5f0107c0ad401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Icon: {fileID: 1060533264}
-  CooldownOverlay: {fileID: 1026924484}
-  ManaCost: {fileID: 665550825}
-  InputKey: {fileID: 247129219}
 --- !u!114 &450436862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140779,10 +140774,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400663efacd6c043bf5f0107c0ad401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Icon: {fileID: 1448439786}
-  CooldownOverlay: {fileID: 858803967}
-  ManaCost: {fileID: 1892031743}
-  InputKey: {fileID: 1995867318}
 --- !u!114 &1411732790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167352,10 +167343,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0400663efacd6c043bf5f0107c0ad401, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  Icon: {fileID: 997653446}
-  CooldownOverlay: {fileID: 1770655434}
-  ManaCost: {fileID: 127523481}
-  InputKey: {fileID: 193157615}
 --- !u!114 &1664072665
 MonoBehaviour:
   m_ObjectHideFlags: 0
