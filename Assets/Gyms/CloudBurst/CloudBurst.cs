@@ -110,7 +110,7 @@ public class CloudBurst : MonoBehaviour, ISpell
         TutorialEvents.Raise(TutorialAction.Dash);
         IsDashing = true;
         dashEnd = Time.time + dashDuration;
-        AudioManager.Instance.Play("CloudBurst");
+        if (AudioManager.Instance != null) AudioManager.Instance.Play("CloudBurst");
         previousGravity = rb.useGravity;
         if (disableGravityDuringDash) rb.useGravity = false;
 

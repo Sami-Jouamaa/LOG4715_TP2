@@ -51,9 +51,24 @@ public class PlayerControler : MonoBehaviour
     int HP = 1;
     [SerializeField] public int Max_Mana = 1;
     [SerializeField] public int Current_Mana = 1;
-    // À chaque 1.5 seconde, 1 mana est récupéré, seulement au sol
+    // À chaque 1.5 seconde, 1 mana est récupéré, seulement au sol.
+    // En l'air, la recharge est mise en pause (la progression est conservée).
     [SerializeField] public float Mana_Regen_Delay = 1.5f;
-    Coroutine manaRegenCoroutine;
+    float manaRegenTimer;
+
+    // Progression (0 à 1) du prochain point de mana, utilisée par la barre de mana.
+    public float ManaRegenProgress =>
+        (Current_Mana < Max_Mana && Mana_Regen_Delay > 0f) ? Mathf.Clamp01(manaRegenTimer / Mana_Regen_Delay) : 0f;
+
+    // Déclenché quand un sort est refusé (pas assez de mana ou zone anti-magie).
+    public event Action ManaSpendFailed;
+
+    // Animations de sorts / d'états (ajouté automatiquement s'il manque).
+    SpellAnimator spellAnimator;
+    public SpellAnimator Spells => spellAnimator;
+    [Tooltip("Durée de l'animation de sort générique (sorts sans animation propre).")]
+    [SerializeField] float genericCastDuration = 0.85f;
+    float facingLockTimer;
 
 
     // Pour des escaliers et petits obstacles
@@ -85,6 +100,8 @@ public class PlayerControler : MonoBehaviour
         _MainCamera = Camera.main;
         Current_Mana = Max_Mana;
         audioManager = FindFirstObjectByType<AudioManager>();
+        spellAnimator = GetComponent<SpellAnimator>();
+        if (spellAnimator == null) spellAnimator = gameObject.AddComponent<SpellAnimator>();
 
     }
 
@@ -107,15 +124,24 @@ public class PlayerControler : MonoBehaviour
         // CheckFall();
         CheckHP();
         CheckStep();
+        UpdateManaRegen();
+    }
 
-        if (_Grounded && manaRegenCoroutine == null)
+    void UpdateManaRegen()
+    {
+        if (Current_Mana >= Max_Mana)
         {
-            manaRegenCoroutine = StartCoroutine(RegenMana());
+            manaRegenTimer = 0f;
+            return;
         }
-        else if (!_Grounded && manaRegenCoroutine != null)
+        if (!_Grounded || _IsDead) return;   // pause en l'air, sans perdre la progression
+
+        manaRegenTimer += Time.deltaTime;
+        if (manaRegenTimer >= Mana_Regen_Delay)
         {
-            StopCoroutine(manaRegenCoroutine);
-            manaRegenCoroutine = null;
+            manaRegenTimer -= Mana_Regen_Delay;
+            Current_Mana++;
+            if (Current_Mana >= Max_Mana) manaRegenTimer = 0f;
         }
     }
 
@@ -163,15 +189,24 @@ public class PlayerControler : MonoBehaviour
         externalHorizontalVelocity += velocityChange.z;
     }
 
-    public bool TrySpendMana(int amount)
+    // castAnimation : état de la couche "Spells" à jouer si le sort part.
+    // Par défaut l'animation générique; null = aucune (le sort joue la sienne lui-même).
+    public bool TrySpendMana(int amount, string castAnimation = SpellAnimator.GenericCast)
     {
-        if (_IsDead || isMagicSuppressed || Current_Mana < amount || amount <= 0)
+        if (amount <= 0 || _IsDead)
             return false;
+
+        if (isMagicSuppressed || Current_Mana < amount)
+        {
+            ManaSpendFailed?.Invoke();
+            return false;
+        }
 
         Current_Mana -= amount;
 
         // Animation de lancer de sort
-        _Anim.SetTrigger("Cast");
+        if (castAnimation != null)
+            spellAnimator.PlaySpell(castAnimation, genericCastDuration);
         return true;
     }
     void CheckStep()
@@ -203,19 +238,6 @@ public class PlayerControler : MonoBehaviour
         Current_Mana = Math.Min(Current_Mana + mana, Max_Mana);
     }
 
-    IEnumerator RegenMana()
-    {
-        while (_Grounded)
-        {
-            yield return new WaitForSeconds(Mana_Regen_Delay);
-            if (_Grounded && Current_Mana < Max_Mana)
-            {
-                Current_Mana++;
-            }
-        }
-        manaRegenCoroutine = null;
-    }
-
     public void TakeDamage(int damage)
     {
         HP -= damage;
@@ -235,7 +257,7 @@ public class PlayerControler : MonoBehaviour
     {
         // if (HP <= 0) return;
         deathSound = "FallDeath";
-        AudioManager.Instance.Play(deathSound);
+        if (AudioManager.Instance != null) AudioManager.Instance.Play(deathSound);
         HP = 0;
     }
     
@@ -259,7 +281,7 @@ public class PlayerControler : MonoBehaviour
             bool auto = AutoRespawn;
 
             // FallDeath only when the death screen is used, otherwise the default sound.
-            audioManager.Play(auto ? "Death" : deathSound);
+            if (AudioManager.Instance != null) AudioManager.Instance.Play(auto ? "Death" : deathSound);
             deathSound = "Death";
 
             if (auto) Respawn();           // instant, no screen
@@ -296,6 +318,7 @@ public class PlayerControler : MonoBehaviour
     {
         DestroyAllProjectiles();
         Current_Mana = Max_Mana;
+        manaRegenTimer = 0f;
         HP = 1;
         // On retourne le joueur au début du niveau ou au dernier checkpoint
         _Rb.linearVelocity = Vector3.zero;
@@ -329,7 +352,7 @@ public class PlayerControler : MonoBehaviour
                 _Grounded = false;
                 _Anim.SetBool("Grounded", false);
                 _Anim.SetBool("Jump", true);
-                AudioManager.Instance.Play("Jump");
+                if (AudioManager.Instance != null) AudioManager.Instance.Play("Jump");
             }
         }
     }
@@ -338,7 +361,7 @@ public class PlayerControler : MonoBehaviour
     {
         antiMagicZoneCount++;
         if (antiMagicZoneCount == 1)          // only on the first zone entered
-            AudioManager.Instance.Play("goofy");
+            if (AudioManager.Instance != null) AudioManager.Instance.Play("goofy");
     }
 
     public void ExitAntiMagicZone()
@@ -347,7 +370,7 @@ public class PlayerControler : MonoBehaviour
         if (antiMagicZoneCount <= 0)          // only when no zone is left
         {
             antiMagicZoneCount = 0;
-            AudioManager.Instance.Stop("goofy");
+            if (AudioManager.Instance != null) AudioManager.Instance.Stop("goofy");
         }
     }
 
@@ -364,8 +387,31 @@ public class PlayerControler : MonoBehaviour
     }
 
     // Gère l'orientation du joueur et les ajustements de la camera
+    // Tourne le joueur vers la direction donnée (axe Z) et garde cette orientation pendant lockDuration
+    // (ex. pendant un sort, même si le joueur se déplace dans l'autre sens).
+    public void FaceTowards(float zDirection, float lockDuration)
+    {
+        if (zDirection < -0.01f && !_Flipped)
+        {
+            _Flipped = true;
+            transform.Rotate(FlipRotation);
+        }
+        else if (zDirection > 0.01f && _Flipped)
+        {
+            _Flipped = false;
+            transform.Rotate(-FlipRotation);
+        }
+        facingLockTimer = Mathf.Max(facingLockTimer, lockDuration);
+    }
+
     void FlipCharacter(float horizontal)
     {
+        if (facingLockTimer > 0f)
+        {
+            facingLockTimer -= Time.deltaTime;
+            return;
+        }
+
         if (horizontal < 0 && !_Flipped)
         {
             _Flipped = true;

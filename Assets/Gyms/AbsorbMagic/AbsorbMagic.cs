@@ -60,7 +60,7 @@ public class AbsorbMagic : MonoBehaviour, ISpell
         if (!IsAbsorbing) return false;
         Debug.Log("Parry sucessful");
         player.RefundMana(ParryManaRefund);
-        AudioManager.Instance.Play("Shield");
+        if (AudioManager.Instance != null) AudioManager.Instance.Play("Shield");
         EndParry();
         return true;
     }
