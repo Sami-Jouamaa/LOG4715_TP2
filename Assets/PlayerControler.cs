@@ -260,6 +260,9 @@ public class PlayerControler : MonoBehaviour
         if (AudioManager.Instance != null) AudioManager.Instance.Play(deathSound);
         HP = 0;
     }
+    
+    public int DeathCount { get; private set; }
+    public event System.Action<int> DeathCountChanged;
 
 
 
@@ -267,6 +270,14 @@ public class PlayerControler : MonoBehaviour
     {
         if (HP <= 0 && !_IsDead)
         {
+            if (TutorialManager.Instance != null)
+            {
+                TutorialManager.Instance.NotifyPlayerDied();                            
+            }
+
+            DeathCount++;
+            DeathCountChanged?.Invoke(DeathCount);
+
             bool auto = AutoRespawn;
 
             // FallDeath only when the death screen is used, otherwise the default sound.
@@ -333,6 +344,7 @@ public class PlayerControler : MonoBehaviour
             if (Input.GetButtonDown("Jump"))
             {
                 _Rb.AddForce(new Vector3(0, JumpForce, 0), ForceMode.Impulse);
+                TutorialEvents.Raise(TutorialAction.Jump);
                 ConjureSlime slimeSpell = GetComponent<ConjureSlime>();
                 if (slimeSpell != null)
                     slimeSpell.ApplyWallJump();

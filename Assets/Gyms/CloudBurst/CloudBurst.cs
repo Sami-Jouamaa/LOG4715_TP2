@@ -1,4 +1,3 @@
-using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
 /// <summary>
@@ -108,6 +107,7 @@ public class CloudBurst : MonoBehaviour, ISpell
     {
         if (IsDashing || Time.time < cooldownEnd) return;
         if (!player.TrySpendMana(manaCost)) return; // pas assez de mana : refusé
+        TutorialEvents.Raise(TutorialAction.Dash);
         IsDashing = true;
         dashEnd = Time.time + dashDuration;
         if (AudioManager.Instance != null) AudioManager.Instance.Play("CloudBurst");
