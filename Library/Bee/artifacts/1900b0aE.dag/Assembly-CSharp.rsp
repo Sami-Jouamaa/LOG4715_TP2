@@ -424,6 +424,8 @@
 "Assets/AutoRespawnToggle.cs"
 "Assets/CameraController.cs"
 "Assets/DeathZone.cs"
+"Assets/GrimoireTrigger.cs"
+"Assets/GrimoireTutorial.cs"
 "Assets/GroundTextures/RandomGroundMaterial.cs"
 "Assets/Gyms/AbsorbMagic/AbsorbMagic.cs"
 "Assets/Gyms/AntiMagicZone/AntiMagicZone.cs"
@@ -494,6 +496,12 @@
 "Assets/TextMesh Pro/Examples & Extras/Scripts/VertexShakeB.cs"
 "Assets/TextMesh Pro/Examples & Extras/Scripts/VertexZoom.cs"
 "Assets/TextMesh Pro/Examples & Extras/Scripts/WarpTextExample.cs"
+"Assets/Tutorial/CreateDefaultTutorialSteps.cs"
+"Assets/Tutorial/Steps/TutorialStep.cs"
+"Assets/Tutorial/TutorialActionTrigger.cs"
+"Assets/Tutorial/TutorialEvents.cs"
+"Assets/Tutorial/TutorialManager.cs"
+"Assets/Tutorial/TutorialTrigger.cs"
 -langversion:9.0
 /deterministic
 /optimize+
