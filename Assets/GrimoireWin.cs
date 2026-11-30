@@ -21,11 +21,18 @@ public class GrimoireWin : MonoBehaviour
     [SerializeField] private float delayBeforeWin = 1.5f;  // lets the player see the book open
     [SerializeField] private float fadeDuration = 1.2f;
     [SerializeField] private AudioClip winSound;           // optional
-    [SerializeField] private string menuSceneName = "menu";
+    [Tooltip("Exact name of your menu scene. Esc loads it. Leave empty to quit the game instead.")]
+    [SerializeField] private string menuSceneName = "MainMenu";
 
     [Header("Player")]
+    [Tooltip("Leave empty to use the object tagged Player. All its scripts are disabled on win.")]
     [SerializeField] private GameObject player;
     [SerializeField] private bool freezeTime = true;
+
+    [Header("Golden look (only this grimoire, others keep their own materials)")]
+    [SerializeField] private bool goldenLook = true;
+    [SerializeField] private Color goldColor = new Color(1f, 0.76f, 0.25f);
+    [SerializeField] private float emissionIntensity = 1.5f;
 
     private GrimoireTrigger trigger;
     private CanvasGroup group;
@@ -36,6 +43,7 @@ public class GrimoireWin : MonoBehaviour
     {
         trigger = GetComponent<GrimoireTrigger>();
         trigger.onOpened.AddListener(OnGrimoireOpened);
+        if (goldenLook) ApplyGoldenLook();
     }
 
     private void OnDestroy()
@@ -122,6 +130,56 @@ public class GrimoireWin : MonoBehaviour
 #else
         return Input.GetKeyDown(KeyCode.Escape);
 #endif
+    }
+
+    // ---------- golden look ----------
+
+    // Uses material INSTANCES (renderer.material), so the shared materials in
+    // Assets/Materials/Grimoire, and every other grimoire, stay untouched.
+    private void ApplyGoldenLook()
+    {
+        foreach (var r in GetComponentsInChildren<MeshRenderer>())
+        {
+            var m = r.material;
+            bool isPages = r.name == "Pages";
+            Color baseCol = isPages ? new Color(1f, 0.93f, 0.7f) : goldColor;
+            Color emis = isPages
+                ? new Color(1f, 0.85f, 0.4f) * 0.5f
+                : goldColor * emissionIntensity;
+
+            SetColorIf(m, "_BaseColor", baseCol);
+            SetColorIf(m, "_Color", baseCol);
+            if (!isPages)
+            {
+                if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0.6f);
+                if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.65f);   // URP
+                if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", 0.65f);   // Standard
+            }
+            m.EnableKeyword("_EMISSION");
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            SetColorIf(m, "_EmissionColor", emis.linear);
+        }
+
+        var lamp = GetComponentInChildren<Light>();
+        if (lamp) lamp.color = Color.Lerp(goldColor, Color.white, 0.25f);
+
+        foreach (var ps in GetComponentsInChildren<ParticleSystem>())
+        {
+            var main = ps.main;
+            main.startColor = Color.Lerp(goldColor, Color.white, 0.3f);
+            var psr = ps.GetComponent<ParticleSystemRenderer>();
+            if (psr && psr.sharedMaterial)
+            {
+                var pm = psr.material;
+                SetColorIf(pm, "_BaseColor", goldColor);
+                SetColorIf(pm, "_Color", goldColor);
+            }
+        }
+    }
+
+    private static void SetColorIf(Material m, string prop, Color c)
+    {
+        if (m.HasProperty(prop)) m.SetColor(prop, c);
     }
 
     // ---------- runtime UI ----------
