@@ -1129,7 +1129,7 @@ MonoBehaviour:
   rightKey: 100
   moveAxis: {x: 0, y: 0, z: 1}
   dashDistance: 5.7
-  dashDuration: 0.2
+  dashDuration: 0.26
   cooldown: 0.25
   disableGravityDuringDash: 1
   trail: {fileID: 0}
