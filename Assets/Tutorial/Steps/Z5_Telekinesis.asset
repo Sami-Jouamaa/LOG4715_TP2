@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Z5_Telekinesis
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
   message: '"The metal block is on the way... Try Telekinesis: move it with your
-    mind"'
+    mind, hold T to move it, release to drop the block"'
   hint: Aim at the metal platform and cast while it is over the ravine.
   confirmMessage: OK!
   completeOn: 5
