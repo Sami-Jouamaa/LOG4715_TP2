@@ -1,5 +1,4 @@
 using System;
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 
 public class ProjectileShooter : MonoBehaviour
