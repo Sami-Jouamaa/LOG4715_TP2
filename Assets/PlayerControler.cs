@@ -244,15 +244,6 @@ public class PlayerControler : MonoBehaviour
 
     }
 
-    // void CheckFall()
-    // {
-    //     if (transform.position.y < FallDeathHeight)
-    //     {
-    //         //deathSound = "FallDeath";
-    //         AudioManager.Instance.Play("FallDeath");
-    //     }
-    // }
-
     public void KillByFall() //A Appeler au DeathZone
     {
         // if (HP <= 0) return;
@@ -281,8 +272,8 @@ public class PlayerControler : MonoBehaviour
             bool auto = AutoRespawn;
 
             // FallDeath only when the death screen is used, otherwise the default sound.
-            if (AudioManager.Instance != null) AudioManager.Instance.Play(auto ? "Death" : deathSound);
-            deathSound = "Death";
+            // if (AudioManager.Instance != null) AudioManager.Instance.Play(auto ? "Death" : deathSound);
+            // deathSound = "Death";
 
             if (auto) Respawn();           // instant, no screen
             else ShowDeathScreen();        // waits for the button

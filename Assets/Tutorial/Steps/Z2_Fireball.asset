@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04dcad3722c04f147babee52a84f428e, type: 3}
   m_Name: Z2_Fireball
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
-  message: '"Need to jump higher! Try Fireball: shoot downward in mid-air for a double
-    jump"'
+  message: Fireball can boost your jump! While in the air, aim below yourself and
+    shoot a Fireball to launch higher.
   hint: Jump, aim down, then cast Fireball at the top of your jump.
   confirmMessage: OK!
   completeOn: 3
   infoDuration: 4
   hintAfterDeaths: 3
   hintAfterSeconds: 20
-  confirmSound: {fileID: 0}
+  confirmSound: {fileID: 8300000, guid: e209320b724160f46b198ee01c7a1b8d, type: 3}

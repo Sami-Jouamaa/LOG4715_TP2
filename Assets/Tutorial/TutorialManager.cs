@@ -54,7 +54,9 @@ public class TutorialManager : MonoBehaviour
     public void Leave(TutorialStep step)
     {
         // Info-only steps finish on their own timer.
-        if (active != step || step.completeOn == TutorialAction.None) return;
+        // if (active != step || step.completeOn == TutorialAction.None) return;
+            if (step == null || active != step || step.completeOn == TutorialAction.None) return;
+
 
         if (routine != null) StopCoroutine(routine);
         routine = StartCoroutine(HideRoutine());

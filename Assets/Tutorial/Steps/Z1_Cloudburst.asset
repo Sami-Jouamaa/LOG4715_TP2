@@ -19,4 +19,4 @@ MonoBehaviour:
   infoDuration: 4
   hintAfterDeaths: 3
   hintAfterSeconds: 20
-  confirmSound: {fileID: 0}
+  confirmSound: {fileID: 8300000, guid: e209320b724160f46b198ee01c7a1b8d, type: 3}

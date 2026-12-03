@@ -30990,6 +30990,7 @@ GameObject:
   - component: {fileID: 277632926}
   - component: {fileID: 277632925}
   - component: {fileID: 277632924}
+  - component: {fileID: 277632928}
   m_Layer: 0
   m_Name: Grimoire
   m_TagString: Untagged
@@ -31009,7 +31010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db6651a2edb76a14982e5a3335bc502a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrimoireTutorial
-  step: {fileID: 11400000, guid: a3b9805acc8bddb4db5304e75ca31b77, type: 2}
+  step: {fileID: 11400000, guid: 1bf3af9e5c1d6354a9c9a71140a0655f, type: 2}
 --- !u!114 &277632925
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31026,8 +31027,9 @@ MonoBehaviour:
   requireInteract: 0
   interactKey: 101
   triggerOnce: 1
-  title: Telekinesis
-  message: Describe the mechanic here.
+  title: A Moment of Rest
+  message: Even the greatest adventures need a moment of rest. Lighting a campfire
+    saves your progress. Should you fall, you'll return to the last one you lit.
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -31087,6 +31089,21 @@ Transform:
   - {fileID: 1189682699}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &277632928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277632923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f595f4437574d104f8c0ff29c181b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireOnboarding
+  hint: '"Don''t forget to light the campfires you find along your journey. You wouldn''t
+    want to lose your progress!"'
+  hideWhenPlayerLeaves: 1
 --- !u!1001 &277635101
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33900,6 +33917,7 @@ GameObject:
   - component: {fileID: 296793100}
   - component: {fileID: 296793099}
   - component: {fileID: 296793098}
+  - component: {fileID: 296793102}
   m_Layer: 0
   m_Name: Grimoire
   m_TagString: Untagged
@@ -33919,7 +33937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db6651a2edb76a14982e5a3335bc502a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrimoireTutorial
-  step: {fileID: 11400000, guid: d1120fec0cc33e5449856b3c2ca1f3be, type: 2}
+  step: {fileID: 11400000, guid: 1bf3af9e5c1d6354a9c9a71140a0655f, type: 2}
 --- !u!114 &296793099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -33937,7 +33955,8 @@ MonoBehaviour:
   interactKey: 101
   triggerOnce: 1
   title: Fireball
-  message: Describe the mechanic here.
+  message: Need more height? Fireballs push you in the opposite direction of where
+    you shoot.
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -33997,6 +34016,21 @@ Transform:
   - {fileID: 1875883911}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &296793102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296793097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f595f4437574d104f8c0ff29c181b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireOnboarding
+  hint: Aim below yourself and cast a Fireball [F] while airborne to launch yourself
+    upward!
+  hideWhenPlayerLeaves: 1
 --- !u!1001 &297174947
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -54271,6 +54305,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b20912ce5a8fdc943b19d709aff77bb5, type: 3}
+--- !u!1 &493693848
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 493693850}
+  - component: {fileID: 493693849}
+  m_Layer: 0
+  m_Name: TutorialPopup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &493693849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493693848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6e5d327155e33428c45070fc494bb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialPopup
+  titleFont: {fileID: 11400000, guid: 27073d3e693d7fc4b87f8ce68ba05a43, type: 2}
+  bodyFont: {fileID: 11400000, guid: 436d42ad9806aa44a9ecacb02471faaa, type: 2}
+  hintFont: {fileID: 11400000, guid: e780c679d8b07224cb07fa8818561656, type: 2}
+  navy: {r: 0.0627451, g: 0.101960786, b: 0.20784314, a: 0.8784314}
+  gold: {r: 0.8392157, g: 0.6745098, b: 0.40784314, a: 1}
+  ivory: {r: 0.9411765, g: 0.8901961, b: 0.78431374, a: 1}
+  arcaneBlue: {r: 0.4, g: 0.5529412, b: 0.79607844, a: 1}
+  hintBlue: {r: 0.6156863, g: 0.72156864, b: 0.9098039, a: 1}
+  kickerText: "FIELD NOTES \u2014 DAVID'S JOURNEY"
+  kickerSize: 20
+  titleSize: 36
+  messageSize: 27
+  hintSize: 23
+  anchor: 1
+  margin: {x: 40, y: 40}
+  panelWidth: 780
+  padding: 30
+  fadeIn: 0.3
+  fadeOut: 0.2
+  slideDistance: 24
+  autoHideSeconds: 0
+--- !u!4 &493693850
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493693848}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.92489, y: -1.36, z: 2.35559}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &495720681
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63331,9 +63430,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2158239741514072768, guid: e90307b758f26764f9ebc467e512f863,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 857721711}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e90307b758f26764f9ebc467e512f863, type: 3}
+--- !u!224 &584063190 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2158239741514072768, guid: e90307b758f26764f9ebc467e512f863,
+    type: 3}
+  m_PrefabInstance: {fileID: 584063189}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &585207436
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -97210,6 +97319,82 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 833569874}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &834437412
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 834437413}
+  - component: {fileID: 834437415}
+  - component: {fileID: 834437414}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &834437413
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834437412}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 857721711}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &834437414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834437412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 6166284440564759181, guid: 07df7bfc0f657404c9da2fd347a271b3,
+    type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &834437415
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834437412}
+  m_CullTransparentMesh: 1
 --- !u!1001 &834605535
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98922,6 +99107,7 @@ GameObject:
   - component: {fileID: 852410851}
   - component: {fileID: 852410850}
   - component: {fileID: 852410853}
+  - component: {fileID: 852410854}
   m_Layer: 0
   m_Name: Grimoire
   m_TagString: Untagged
@@ -98945,8 +99131,9 @@ MonoBehaviour:
   requireInteract: 0
   interactKey: 101
   triggerOnce: 1
-  title: cloudburst
-  message: Describe the mechanic here.
+  title: CloudBurst
+  message: '"That''s quite a gap... A normal jump won''t be enough. Perhaps CloudBurst
+    can carry you across!"'
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -99018,7 +99205,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db6651a2edb76a14982e5a3335bc502a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrimoireTutorial
-  step: {fileID: 11400000, guid: 19b8dd55c7511fe4195cfc3acba285e1, type: 2}
+  step: {fileID: 11400000, guid: 1bf3af9e5c1d6354a9c9a71140a0655f, type: 2}
+--- !u!114 &852410854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 852410849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f595f4437574d104f8c0ff29c181b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireOnboarding
+  hint: '"Remember, David! Press [SHIFT] to unleash CloudBurst and dash forward!"'
+  hideWhenPlayerLeaves: 1
 --- !u!1001 &853658720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99784,6 +99985,69 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 857296908}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &857721710
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 857721711}
+  - component: {fileID: 857721712}
+  m_Layer: 5
+  m_Name: PauseHint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &857721711
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857721710}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 834437413}
+  m_Father: {fileID: 584063190}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 11, y: -834}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &857721712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 857721710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 6
+  m_Spacing: 4
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1001 &858041410
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -121242,6 +121506,7 @@ GameObject:
   - component: {fileID: 1061318437}
   - component: {fileID: 1061318436}
   - component: {fileID: 1061318435}
+  - component: {fileID: 1061318439}
   m_Layer: 0
   m_Name: Grimoire (2)
   m_TagString: Untagged
@@ -121278,8 +121543,8 @@ MonoBehaviour:
   requireInteract: 0
   interactKey: 101
   triggerOnce: 1
-  title: Slime
-  message: Describe the mechanic here.
+  title: Absorb Magic
+  message: Absorb incoming danger to replenish mana.
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -121339,6 +121604,21 @@ Transform:
   - {fileID: 1865240931}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1061318439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061318434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f595f4437574d104f8c0ff29c181b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireOnboarding
+  hint: Press [Q] just before a magical projectile hits you to absorb it and gain
+    mana.
+  hideWhenPlayerLeaves: 1
 --- !u!1001 &1061887383
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -129759,7 +130039,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'The gap seems to big for a jump... '
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -191689,7 +191969,8 @@ GameObject:
   - component: {fileID: 1583848674}
   - component: {fileID: 1583848673}
   - component: {fileID: 1583848672}
-  - component: {fileID: 1583848671}
+  - component: {fileID: 1583848675}
+  - component: {fileID: 1583848676}
   m_Layer: 0
   m_Name: Grimoire (5)
   m_TagString: Untagged
@@ -191697,19 +191978,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1583848671
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1583848670}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db6651a2edb76a14982e5a3335bc502a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GrimoireTutorial
-  step: {fileID: 11400000, guid: a1574b547bbaec144ab5b8f8ab4ef3df, type: 2}
 --- !u!114 &1583848672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191726,8 +191994,8 @@ MonoBehaviour:
   requireInteract: 0
   interactKey: 101
   triggerOnce: 1
-  title: Slime
-  message: Describe the mechanic here.
+  title: StoneFist
+  message: Don't come near it zone or it will stomp you!
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -191787,6 +192055,33 @@ Transform:
   - {fileID: 1574209786}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1583848675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583848670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db6651a2edb76a14982e5a3335bc502a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireTutorial
+  step: {fileID: 11400000, guid: 1bf3af9e5c1d6354a9c9a71140a0655f, type: 2}
+--- !u!114 &1583848676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583848670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f595f4437574d104f8c0ff29c181b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireOnboarding
+  hint: 
+  hideWhenPlayerLeaves: 1
 --- !u!1001 &1584349478
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -213564,6 +213859,7 @@ GameObject:
   - component: {fileID: 1733261795}
   - component: {fileID: 1733261794}
   - component: {fileID: 1733261793}
+  - component: {fileID: 1733261797}
   m_Layer: 0
   m_Name: Grimoire (1)
   m_TagString: Untagged
@@ -213583,7 +213879,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db6651a2edb76a14982e5a3335bc502a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrimoireTutorial
-  step: {fileID: 11400000, guid: 685ef0f6e2351954d8a0d2c0bb3f8afd, type: 2}
+  step: {fileID: 11400000, guid: 1bf3af9e5c1d6354a9c9a71140a0655f, type: 2}
 --- !u!114 &1733261794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213600,8 +213896,8 @@ MonoBehaviour:
   requireInteract: 0
   interactKey: 101
   triggerOnce: 1
-  title: Slime
-  message: Describe the mechanic here.
+  title: Conjure Slime
+  message: Slime creates a magical surface that restores resources and mobility.
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -213661,6 +213957,21 @@ Transform:
   - {fileID: 771931634}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1733261797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733261792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f595f4437574d104f8c0ff29c181b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireOnboarding
+  hint: Activate Slime with [C], then place it with [E]. Touch the slime to reset
+    your jump and regain mana.
+  hideWhenPlayerLeaves: 1
 --- !u!4 &1733385295 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3967825707622771558, guid: e33c0f326c4a90148b61d21bc6bcb841,
@@ -248942,6 +249253,7 @@ GameObject:
   - component: {fileID: 1991946122}
   - component: {fileID: 1991946121}
   - component: {fileID: 1991946120}
+  - component: {fileID: 1991946124}
   m_Layer: 0
   m_Name: Grimoire (4)
   m_TagString: Untagged
@@ -248961,7 +249273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db6651a2edb76a14982e5a3335bc502a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrimoireTutorial
-  step: {fileID: 11400000, guid: 3e7622c301d754a419c881e8201b65c2, type: 2}
+  step: {fileID: 11400000, guid: 1bf3af9e5c1d6354a9c9a71140a0655f, type: 2}
 --- !u!114 &1991946121
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248977,9 +249289,10 @@ MonoBehaviour:
   playerTag: Player
   requireInteract: 0
   interactKey: 101
-  triggerOnce: 1
-  title: Slime
-  message: Describe the mechanic here.
+  triggerOnce: 0
+  title: Telekinesis
+  message: Some paths require dark magic. Telekinesis lets you manipulate metal objects
+    from afar.
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -249039,6 +249352,20 @@ Transform:
   - {fileID: 1413389228}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1991946124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991946119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f595f4437574d104f8c0ff29c181b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireOnboarding
+  hint: Hold [T] and aim with the mouse to grab and move metallic objects.
+  hideWhenPlayerLeaves: 1
 --- !u!1001 &1994304835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -256328,6 +256655,7 @@ GameObject:
   - component: {fileID: 2077877198}
   - component: {fileID: 2077877197}
   - component: {fileID: 2077877196}
+  - component: {fileID: 2077877200}
   m_Layer: 0
   m_Name: Grimoire (3)
   m_TagString: Untagged
@@ -256347,7 +256675,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db6651a2edb76a14982e5a3335bc502a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrimoireTutorial
-  step: {fileID: 11400000, guid: 5fc32ba123ba16e45b793f6fae2a7b76, type: 2}
+  step: {fileID: 11400000, guid: 1bf3af9e5c1d6354a9c9a71140a0655f, type: 2}
 --- !u!114 &2077877197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -256364,8 +256692,8 @@ MonoBehaviour:
   requireInteract: 0
   interactKey: 101
   triggerOnce: 1
-  title: Slime
-  message: Describe the mechanic here.
+  title: Anti Magic Zones
+  message: 'Oh oh! An evil chamman has cursed this space. Magic won''t work everywhere '
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -256425,6 +256753,20 @@ Transform:
   - {fileID: 1629842777}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2077877200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2077877195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f595f4437574d104f8c0ff29c181b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrimoireOnboarding
+  hint: 
+  hideWhenPlayerLeaves: 1
 --- !u!1001 &2078173297
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -264053,3 +264395,4 @@ SceneRoots:
   - {fileID: 1583848674}
   - {fileID: 565466817}
   - {fileID: 469089581}
+  - {fileID: 493693850}
