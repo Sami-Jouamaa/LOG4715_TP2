@@ -191996,7 +191996,7 @@ MonoBehaviour:
   interactKey: 101
   triggerOnce: 1
   title: StoneFist
-  message: Don't come near it zone or it will stomp you!
+  message: Don't get too close, or it will stomp you!
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
@@ -256694,7 +256694,7 @@ MonoBehaviour:
   interactKey: 101
   triggerOnce: 1
   title: Anti Magic Zones
-  message: 'Oh oh! An evil chamman has cursed this space. Magic won''t work everywhere '
+  message: 'Uh-oh! An evil shaman has cursed this area. Magic won''t work everywhere.'
   visual: {fileID: 0}
   coverHinge: {fileID: 0}
   glow: {fileID: 0}
